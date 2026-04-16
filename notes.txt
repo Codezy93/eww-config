@@ -1,0 +1,78 @@
+Generate an eww.yuck file and a eww.scss file for the following widgets - 
+Also can generate any script or config that is needed
+
+## Widgets - 
+
+### Top Bar - 
+- Left side with time in 24Hr format followed by date, day, day number in year, week number in year
+- Right side - wifi if connected, bluetooth if connected
+
+### Time - 
+- Greeting with username
+- Time in 24hr format
+- Day, Date
+
+### Weather
+- All param like temp, feels like temp, rainfall, etc
+- Hourwise prediction
+
+### Calendar
+- Current month with current day hightlighted
+- All events in current day
+
+### World Clock
+- List of current time with cities that can be edited in config, also first in list is primary city and all times should be adjusted according to that timezone- 
+- Boston, Dallas, London, Tokyo, Sydney, Berlin, Mumbai, Dubai, Singapore, Shanghai
+
+### Spotify
+- Bg is image of current track
+- Name, artists, play/pause, back, next
+
+### Performance
+- Graph with all performance parameters
+
+### Status
+- Operclaw
+- Thunderbird
+- Podman
+
+### Notes
+- Sticky notes but with only one note
+
+### Controlers
+- Volume
+- Brightness
+- Wifi
+- Bluetooth
+
+### Notifications
+- List of all notifications with clearing and closing
+
+### Workspace
+- A widget for workspace management
+
+### Tracker
+- % of day completed
+- % of week completed
+- % of month completed
+- % of year completed
+
+### PowerMenu
+- All power options
+
+### Visualizer with voxel shape
+
+## Theme - 
+Frozen Glassmorphism  with rounded borders.
+
+MacOS like
+
+Font - Nerd fonts
+
+Color Pallete - 
+Carbon Black - #252627
+Snow - #FFF9FB
+Strawberry Red - #FF0035
+Amber Flame - #FFB20F
+Banana Cream - #FFE548
+

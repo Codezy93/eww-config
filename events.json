@@ -1,0 +1,8 @@
+[
+  {"date": "2026-04-16", "time": "09:00", "title": "Team Standup"},
+  {"date": "2026-04-16", "time": "14:00", "title": "Office Hours"},
+  {"date": "2026-04-16", "time": "18:30", "title": "Gym Session"},
+  {"date": "2026-04-20", "time": "10:00", "title": "Project Review"},
+  {"date": "2026-04-22", "time": "12:00", "title": "Lunch with Team"},
+  {"date": "2026-04-25", "time": "15:00", "title": "Sprint Planning"}
+]

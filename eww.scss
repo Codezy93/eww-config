@@ -1,0 +1,1123 @@
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  FROZEN GLASSMORPHISM — EWW Stylesheet                       ║
+// ║  macOS-inspired · Nerd Fonts · Rounded Borders               ║
+// ╚══════════════════════════════════════════════════════════════╝
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  COLOR PALETTE                                                │
+// └──────────────────────────────────────────────────────────────┘
+
+$carbon:        #252627;
+$carbon-dark:   #1a1b1c;
+$carbon-light:  #35363a;
+$carbon-lighter:#45464a;
+$snow:          #FFF9FB;
+$snow-dim:      rgba(255, 249, 251, 0.7);
+$snow-muted:    rgba(255, 249, 251, 0.45);
+$snow-ghost:    rgba(255, 249, 251, 0.15);
+$strawberry:    #FF0035;
+$amber:         #FFB20F;
+$banana:        #FFE548;
+
+// Glassmorphism tokens
+$glass-bg:       rgba(37, 38, 39, 0.65);
+$glass-bg-heavy: rgba(37, 38, 39, 0.82);
+$glass-border:   rgba(255, 249, 251, 0.08);
+$glass-highlight:rgba(255, 249, 251, 0.04);
+$glass-shadow:   rgba(0, 0, 0, 0.35);
+$glass-blur:     24px; // Note: blur is applied via Hyprland window rules
+
+$radius-sm:     10px;
+$radius-md:     14px;
+$radius-lg:     18px;
+$radius-xl:     22px;
+
+$font-body:     "JetBrainsMono Nerd Font";
+$font-display:  "JetBrainsMono Nerd Font";
+$font-icon:     "JetBrainsMono Nerd Font";
+
+// Transitions
+$ease-out:      cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$transition:    all 200ms $ease-out;
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  GLOBAL / RESET                                               │
+// └──────────────────────────────────────────────────────────────┘
+
+* {
+  all: unset;
+  font-family: $font-body;
+  font-size: 13px;
+  color: $snow;
+}
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  SHARED: Glass Card                                           │
+// └──────────────────────────────────────────────────────────────┘
+
+.glass-card {
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  padding: 16px;
+  box-shadow: 0 8px 32px $glass-shadow,
+              inset 0 1px 0 $glass-highlight;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: $snow-dim;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  TOP BAR                                                      │
+// └──────────────────────────────────────────────────────────────┘
+
+.topbar {
+  background: $glass-bg-heavy;
+  border-radius: $radius-md;
+  border: 1px solid $glass-border;
+  padding: 0 16px;
+  box-shadow: 0 4px 20px $glass-shadow;
+}
+
+.topbar-left, .topbar-right {
+  padding: 6px 0;
+}
+
+.topbar-segment {
+  background: rgba(255, 249, 251, 0.04);
+  border-radius: $radius-sm;
+  padding: 4px 12px;
+}
+
+.topbar-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: $snow;
+}
+
+.topbar-date {
+  font-size: 12px;
+  color: $snow-dim;
+}
+
+.topbar-sep {
+  font-size: 10px;
+  color: $snow-muted;
+}
+
+.topbar-detail {
+  font-size: 11px;
+  color: $snow-muted;
+}
+
+.topbar-icon {
+  font-size: 16px;
+  padding: 4px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &.active {
+    color: $amber;
+  }
+  &.inactive {
+    color: $snow-muted;
+  }
+}
+
+.topbar-notif-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: $strawberry;
+  color: $snow;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 4px;
+}
+
+.topbar-connectivity {
+  background: rgba(255, 249, 251, 0.04);
+  border-radius: $radius-sm;
+  padding: 4px 10px;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  TIME WIDGET                                                  │
+// └──────────────────────────────────────────────────────────────┘
+
+.time-card {
+  padding: 20px 24px;
+}
+
+.time-greeting {
+  font-size: 14px;
+  color: $snow-muted;
+  font-weight: 400;
+}
+
+.time-clock {
+  font-size: 52px;
+  font-weight: 800;
+  color: $snow;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, $snow, $banana);
+  -gtk-icon-style: regular;
+  // GTK text gradient approximation
+}
+
+.time-day {
+  font-size: 14px;
+  color: $snow-dim;
+  font-weight: 500;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  WEATHER                                                      │
+// └──────────────────────────────────────────────────────────────┘
+
+.weather-card {
+  padding: 16px 20px;
+}
+
+.weather-current {
+  margin-bottom: 8px;
+}
+
+.weather-temp {
+  font-size: 38px;
+  font-weight: 800;
+  color: $snow;
+}
+
+.weather-desc {
+  font-size: 13px;
+  color: $snow-dim;
+  text-transform: capitalize;
+}
+
+.weather-feels {
+  font-size: 11px;
+  color: $snow-muted;
+}
+
+.weather-icon {
+  font-size: 48px;
+  color: $amber;
+}
+
+.weather-details {
+  background: $glass-highlight;
+  border-radius: $radius-md;
+  padding: 10px 8px;
+  margin: 4px 0;
+}
+
+.weather-detail-item {
+  text-align: center;
+}
+
+.weather-detail-icon {
+  font-size: 16px;
+  color: $amber;
+  margin-bottom: 2px;
+}
+
+.weather-detail-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: $snow;
+}
+
+.weather-detail-label {
+  font-size: 10px;
+  color: $snow-muted;
+}
+
+.weather-hourly {
+  margin-top: 4px;
+}
+
+.weather-hour-item {
+  text-align: center;
+  padding: 4px 6px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    background: $glass-highlight;
+  }
+}
+
+.weather-hour-time {
+  font-size: 10px;
+  color: $snow-muted;
+}
+
+.weather-hour-icon {
+  font-size: 18px;
+  color: $banana;
+}
+
+.weather-hour-temp {
+  font-size: 12px;
+  font-weight: 600;
+  color: $snow;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  CALENDAR                                                     │
+// └──────────────────────────────────────────────────────────────┘
+
+.calendar-card {
+  padding: 14px 16px;
+}
+
+.calendar-header {
+  margin-bottom: 6px;
+}
+
+.calendar-month {
+  font-size: 14px;
+  font-weight: 700;
+  color: $snow;
+  text-align: center;
+}
+
+.calendar-nav {
+  font-size: 14px;
+  color: $snow-muted;
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    color: $snow;
+    background: $glass-highlight;
+  }
+}
+
+.cal-day-header {
+  font-size: 10px;
+  font-weight: 600;
+  color: $snow-muted;
+  min-width: 32px;
+  min-height: 24px;
+  text-align: center;
+
+  &.sat, &.sun {
+    color: $strawberry;
+    opacity: 0.6;
+  }
+}
+
+.calendar-grid {
+  margin: 4px 0;
+}
+
+.cal-day {
+  font-size: 12px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  text-align: center;
+  transition: $transition;
+  color: $snow-dim;
+
+  &:hover {
+    background: $glass-highlight;
+    color: $snow;
+  }
+
+  &.today {
+    background: $strawberry;
+    color: $snow;
+    font-weight: 700;
+    box-shadow: 0 2px 12px rgba(255, 0, 53, 0.4);
+  }
+
+  &.other-month {
+    color: $snow-ghost;
+  }
+
+  &.has-event {
+    border-bottom: 2px solid $amber;
+  }
+}
+
+.calendar-events {
+  border-top: 1px solid $glass-border;
+  padding-top: 8px;
+  margin-top: 4px;
+}
+
+.calendar-events-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: $snow-muted;
+  margin-bottom: 4px;
+}
+
+.calendar-events-scroll {
+  border-radius: $radius-sm;
+}
+
+.calendar-event-item {
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  border-left: 3px solid $amber;
+  background: $glass-highlight;
+}
+
+.event-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: $amber;
+  min-width: 50px;
+}
+
+.event-title {
+  font-size: 11px;
+  color: $snow-dim;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  WORLD CLOCK                                                  │
+// └──────────────────────────────────────────────────────────────┘
+
+.worldclock-card {
+  padding: 14px 16px;
+}
+
+.worldclock-scroll {
+  border-radius: $radius-sm;
+}
+
+.worldclock-row {
+  padding: 8px 12px;
+  border-radius: $radius-md;
+  transition: $transition;
+
+  &:hover {
+    background: $glass-highlight;
+  }
+
+  &.primary {
+    background: rgba(255, 178, 15, 0.08);
+    border-left: 3px solid $amber;
+  }
+}
+
+.wc-city {
+  font-size: 13px;
+  font-weight: 600;
+  color: $snow;
+}
+
+.wc-offset {
+  font-size: 10px;
+  color: $snow-muted;
+}
+
+.wc-time {
+  font-size: 15px;
+  font-weight: 700;
+  color: $snow;
+  font-variant-numeric: tabular-nums;
+}
+
+.wc-date {
+  font-size: 10px;
+  color: $snow-muted;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  SPOTIFY                                                      │
+// └──────────────────────────────────────────────────────────────┘
+
+.spotify-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: $radius-lg;
+}
+
+.spotify-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(37, 38, 39, 0.2) 0%,
+    rgba(37, 38, 39, 0.7) 40%,
+    rgba(37, 38, 39, 0.92) 100%
+  );
+  padding: 16px 20px;
+  min-height: 100%;
+}
+
+.spotify-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: $snow;
+}
+
+.spotify-artist {
+  font-size: 12px;
+  color: $snow-dim;
+}
+
+.spotify-progress {
+  margin: 8px 0 4px 0;
+
+  trough {
+    background: rgba(255, 249, 251, 0.12);
+    border-radius: 4px;
+    min-height: 4px;
+
+    highlight {
+      background: linear-gradient(90deg, $amber, $banana);
+      border-radius: 4px;
+      min-height: 4px;
+    }
+
+    slider {
+      background: $snow;
+      border-radius: 50%;
+      min-width: 10px;
+      min-height: 10px;
+      margin: -3px 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+  }
+}
+
+.spotify-controls {
+  margin-top: 4px;
+}
+
+.spotify-btn {
+  font-size: 20px;
+  color: $snow-dim;
+  padding: 6px;
+  border-radius: 50%;
+  transition: $transition;
+
+  &:hover {
+    color: $snow;
+    background: rgba(255, 249, 251, 0.1);
+  }
+
+  &.play-btn {
+    font-size: 28px;
+    color: $snow;
+    background: rgba(255, 178, 15, 0.2);
+    border: 1px solid rgba(255, 178, 15, 0.3);
+
+    &:hover {
+      background: rgba(255, 178, 15, 0.35);
+    }
+  }
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  PERFORMANCE                                                  │
+// └──────────────────────────────────────────────────────────────┘
+
+.performance-card {
+  padding: 14px 16px;
+}
+
+.perf-graphs {
+  margin: 4px 0;
+}
+
+.perf-graph-container {
+  background: $glass-highlight;
+  border-radius: $radius-md;
+  padding: 8px 10px;
+}
+
+.perf-graph-header {
+  margin-bottom: 4px;
+}
+
+.perf-graph-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: $snow-muted;
+}
+
+.perf-graph-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: $snow;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-graph {
+  min-height: 60px;
+  border-radius: $radius-sm;
+
+  &.cpu-graph {
+    color: $strawberry;
+    background: rgba(255, 0, 53, 0.06);
+  }
+
+  &.mem-graph {
+    color: $amber;
+    background: rgba(255, 178, 15, 0.06);
+  }
+}
+
+.perf-stats {
+  margin-top: 8px;
+}
+
+.perf-stat {
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    background: $glass-highlight;
+  }
+}
+
+.perf-stat-icon {
+  font-size: 16px;
+  color: $banana;
+  margin-bottom: 2px;
+}
+
+.perf-stat-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: $snow;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-stat-label {
+  font-size: 9px;
+  color: $snow-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  STATUS                                                       │
+// └──────────────────────────────────────────────────────────────┘
+
+.status-card {
+  padding: 14px 16px;
+}
+
+.status-row {
+  padding: 8px 12px;
+  border-radius: $radius-md;
+  transition: $transition;
+
+  &:hover {
+    background: $glass-highlight;
+  }
+}
+
+.status-indicator {
+  font-size: 10px;
+
+  &.running {
+    color: #4ADE80; // green dot
+    animation: pulse 2s ease-in-out infinite;
+  }
+  &.stopped {
+    color: $strawberry;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.status-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: $snow;
+}
+
+.status-state {
+  font-size: 11px;
+  color: $snow-muted;
+  font-style: italic;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  NOTES                                                        │
+// └──────────────────────────────────────────────────────────────┘
+
+.notes-card {
+  padding: 14px 16px;
+  background: rgba(255, 229, 72, 0.04);
+  border: 1px solid rgba(255, 229, 72, 0.08);
+}
+
+.notes-header {
+  margin-bottom: 4px;
+}
+
+.notes-save-btn {
+  font-size: 16px;
+  color: $snow-muted;
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    color: $banana;
+    background: rgba(255, 229, 72, 0.1);
+  }
+}
+
+.notes-input {
+  background: rgba(255, 249, 251, 0.04);
+  border: 1px solid $glass-border;
+  border-radius: $radius-md;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: $snow;
+  min-height: 80px;
+  caret-color: $banana;
+
+  &:focus {
+    border-color: rgba(255, 229, 72, 0.2);
+  }
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  CONTROLLERS                                                  │
+// └──────────────────────────────────────────────────────────────┘
+
+.controllers-card {
+  padding: 14px 18px;
+}
+
+.control-row {
+  padding: 2px 0;
+}
+
+.control-icon {
+  font-size: 18px;
+  color: $snow-dim;
+  min-width: 24px;
+  text-align: center;
+}
+
+.control-value {
+  font-size: 11px;
+  color: $snow-muted;
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.control-slider {
+  trough {
+    background: rgba(255, 249, 251, 0.1);
+    border-radius: 6px;
+    min-height: 6px;
+    min-width: 160px;
+
+    highlight {
+      border-radius: 6px;
+      min-height: 6px;
+    }
+
+    slider {
+      background: $snow;
+      border-radius: 50%;
+      min-width: 14px;
+      min-height: 14px;
+      margin: -4px 0;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.3);
+      transition: $transition;
+
+      &:hover {
+        min-width: 16px;
+        min-height: 16px;
+        margin: -5px 0;
+      }
+    }
+  }
+
+  &.volume-slider trough highlight {
+    background: linear-gradient(90deg, $amber, $banana);
+  }
+
+  &.brightness-slider trough highlight {
+    background: linear-gradient(90deg, $carbon-lighter, $banana);
+  }
+}
+
+.control-toggles {
+  margin-top: 8px;
+}
+
+.control-toggle {
+  padding: 10px 16px;
+  border-radius: $radius-md;
+  background: $glass-highlight;
+  border: 1px solid $glass-border;
+  transition: $transition;
+
+  &:hover {
+    background: rgba(255, 249, 251, 0.08);
+  }
+
+  &.active {
+    background: rgba(255, 178, 15, 0.12);
+    border-color: rgba(255, 178, 15, 0.25);
+  }
+}
+
+.toggle-icon {
+  font-size: 20px;
+  text-align: center;
+}
+
+.toggle-label {
+  font-size: 10px;
+  color: $snow-muted;
+  text-align: center;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  NOTIFICATIONS                                                │
+// └──────────────────────────────────────────────────────────────┘
+
+.notif-card {
+  padding: 14px 16px;
+}
+
+.notif-header {
+  margin-bottom: 4px;
+}
+
+.notif-count {
+  font-size: 10px;
+  font-weight: 700;
+  background: $strawberry;
+  color: $snow;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 5px;
+  margin-right: 8px;
+}
+
+.notif-clear-btn {
+  font-size: 16px;
+  color: $snow-muted;
+  padding: 4px 6px;
+  border-radius: $radius-sm;
+  transition: $transition;
+
+  &:hover {
+    color: $strawberry;
+    background: rgba(255, 0, 53, 0.1);
+  }
+}
+
+.notif-scroll {
+  border-radius: $radius-sm;
+}
+
+.notif-item {
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  background: $glass-highlight;
+  border: 1px solid $glass-border;
+  transition: $transition;
+
+  &:hover {
+    background: rgba(255, 249, 251, 0.06);
+  }
+}
+
+.notif-app {
+  font-size: 10px;
+  font-weight: 600;
+  color: $amber;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notif-summary {
+  font-size: 12px;
+  font-weight: 600;
+  color: $snow;
+  margin: 2px 0;
+}
+
+.notif-body {
+  font-size: 11px;
+  color: $snow-muted;
+  line-height: 1.4;
+}
+
+.notif-time {
+  font-size: 9px;
+  color: $snow-ghost;
+  margin-top: 4px;
+}
+
+.notif-dismiss {
+  font-size: 14px;
+  color: $snow-muted;
+  padding: 4px;
+  border-radius: 50%;
+  transition: $transition;
+  min-width: 24px;
+  min-height: 24px;
+
+  &:hover {
+    color: $strawberry;
+    background: rgba(255, 0, 53, 0.1);
+  }
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  WORKSPACES                                                   │
+// └──────────────────────────────────────────────────────────────┘
+
+.workspace-card {
+  padding: 12px 16px;
+}
+
+.workspace-grid {
+  margin-top: 4px;
+}
+
+.ws-btn {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: $radius-sm;
+  background: $glass-highlight;
+  border: 1px solid $glass-border;
+  color: $snow-muted;
+  transition: $transition;
+  text-align: center;
+
+  &:hover {
+    background: rgba(255, 249, 251, 0.1);
+    color: $snow;
+  }
+
+  &.occupied {
+    color: $snow-dim;
+    background: rgba(255, 249, 251, 0.06);
+  }
+
+  &.active {
+    background: $strawberry;
+    color: $snow;
+    border-color: rgba(255, 0, 53, 0.4);
+    font-weight: 700;
+    box-shadow: 0 2px 12px rgba(255, 0, 53, 0.3);
+  }
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  TRACKER                                                      │
+// └──────────────────────────────────────────────────────────────┘
+
+.tracker-card {
+  padding: 14px 18px;
+}
+
+.tracker-row {
+  padding: 2px 0;
+}
+
+.tracker-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: $snow-muted;
+}
+
+.tracker-pct {
+  font-size: 11px;
+  font-weight: 700;
+  color: $snow;
+  min-width: 36px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracker-bar {
+  trough {
+    background: rgba(255, 249, 251, 0.08);
+    border-radius: 4px;
+    min-height: 8px;
+    min-width: 180px;
+
+    progress {
+      border-radius: 4px;
+      min-height: 8px;
+    }
+  }
+
+  &.day-bar trough progress {
+    background: linear-gradient(90deg, $strawberry, $amber);
+  }
+  &.week-bar trough progress {
+    background: linear-gradient(90deg, $amber, $banana);
+  }
+  &.month-bar trough progress {
+    background: linear-gradient(90deg, $banana, #4ADE80);
+  }
+  &.year-bar trough progress {
+    background: linear-gradient(90deg, #4ADE80, #60A5FA);
+  }
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  POWER MENU                                                   │
+// └──────────────────────────────────────────────────────────────┘
+
+.powermenu-card {
+  padding: 20px 24px;
+  background: $glass-bg-heavy;
+}
+
+.power-grid {
+  margin-top: 4px;
+}
+
+.power-btn {
+  padding: 12px 16px;
+  border-radius: $radius-md;
+  background: $glass-highlight;
+  border: 1px solid $glass-border;
+  transition: $transition;
+  text-align: center;
+  min-width: 64px;
+
+  &:hover {
+    border-color: rgba(255, 249, 251, 0.15);
+  }
+
+  &.lock:hover {
+    background: rgba(96, 165, 250, 0.15);
+    border-color: rgba(96, 165, 250, 0.3);
+  }
+  &.logout:hover {
+    background: rgba(255, 178, 15, 0.12);
+    border-color: rgba(255, 178, 15, 0.25);
+  }
+  &.suspend:hover {
+    background: rgba(74, 222, 128, 0.12);
+    border-color: rgba(74, 222, 128, 0.25);
+  }
+  &.reboot:hover {
+    background: rgba(255, 229, 72, 0.12);
+    border-color: rgba(255, 229, 72, 0.25);
+  }
+  &.shutdown:hover {
+    background: rgba(255, 0, 53, 0.15);
+    border-color: rgba(255, 0, 53, 0.3);
+  }
+}
+
+.power-icon {
+  font-size: 24px;
+  color: $snow;
+}
+
+.power-label {
+  font-size: 10px;
+  color: $snow-muted;
+  margin-top: 4px;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  VISUALIZER                                                   │
+// └──────────────────────────────────────────────────────────────┘
+
+.visualizer-card {
+  padding: 14px 16px;
+}
+
+.visualizer-canvas {
+  min-height: 120px;
+  border-radius: $radius-md;
+  background: rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.viz-bars {
+  padding: 0 4px;
+}
+
+.viz-bar {
+  background: linear-gradient(
+    180deg,
+    $strawberry 0%,
+    $amber 40%,
+    $banana 100%
+  );
+  border-radius: 3px 3px 0 0;
+  transition: min-height 80ms linear;
+  min-width: 8px;
+  opacity: 0.85;
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  SCROLLBAR THEMING                                            │
+// └──────────────────────────────────────────────────────────────┘
+
+scrollbar {
+  slider {
+    background: rgba(255, 249, 251, 0.12);
+    border-radius: 4px;
+    min-width: 4px;
+
+    &:hover {
+      background: rgba(255, 249, 251, 0.2);
+    }
+  }
+}
+
+
+// ┌──────────────────────────────────────────────────────────────┐
+// │  TOOLTIP                                                      │
+// └──────────────────────────────────────────────────────────────┘
+
+tooltip {
+  background: $carbon-dark;
+  border: 1px solid $glass-border;
+  border-radius: $radius-sm;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: $snow-dim;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}

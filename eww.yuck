@@ -1,0 +1,613 @@
+;; ╔══════════════════════════════════════════════════════════════╗
+;; ║  FROZEN GLASSMORPHISM — EWW Configuration                   ║
+;; ║  Theme: macOS-inspired · Nerd Fonts · Glassmorphic          ║
+;; ╚══════════════════════════════════════════════════════════════╝
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  VARIABLES                                                    │
+;; └──────────────────────────────────────────────────────────────┘
+
+;; Polling variables
+(defpoll time_24h        :interval "1s"   `date '+%H:%M:%S'`)
+(defpoll time_short      :interval "1s"   `date '+%H:%M'`)
+(defpoll date_full       :interval "60s"  `date '+%B %d, %Y'`)
+(defpoll day_name        :interval "60s"  `date '+%A'`)
+(defpoll day_of_year     :interval "3600s" `date '+%j'`)
+(defpoll week_of_year    :interval "3600s" `date '+%V'`)
+(defpoll username        :interval "3600s" `whoami`)
+(defpoll greeting        :interval "60s"  `~/.config/eww/scripts/greeting.sh`)
+
+;; System polls
+(defpoll wifi_status     :interval "5s"   `~/.config/eww/scripts/wifi.sh`)
+(defpoll wifi_ssid       :interval "10s"  `~/.config/eww/scripts/wifi.sh ssid`)
+(defpoll bluetooth_status :interval "5s"  `~/.config/eww/scripts/bluetooth.sh`)
+(defpoll bt_device       :interval "10s"  `~/.config/eww/scripts/bluetooth.sh device`)
+(defpoll volume_value    :interval "1s"   `~/.config/eww/scripts/volume.sh get`)
+(defpoll volume_icon     :interval "1s"   `~/.config/eww/scripts/volume.sh icon`)
+(defpoll brightness_value :interval "2s"  `~/.config/eww/scripts/brightness.sh get`)
+(defpoll wifi_toggle     :interval "5s"   `~/.config/eww/scripts/wifi.sh toggle_status`)
+(defpoll bt_toggle       :interval "5s"   `~/.config/eww/scripts/bluetooth.sh toggle_status`)
+
+;; Weather polls
+(defpoll weather_json    :interval "900s" `~/.config/eww/scripts/weather.sh`)
+
+;; Calendar
+(defpoll cal_json        :interval "3600s" `~/.config/eww/scripts/calendar.sh`)
+(defpoll cal_events      :interval "300s"  `~/.config/eww/scripts/calendar.sh events`)
+
+;; World Clock
+(defpoll worldclock_json :interval "30s"  `~/.config/eww/scripts/worldclock.sh`)
+
+;; Spotify
+(defpoll spotify_json    :interval "2s"   `~/.config/eww/scripts/spotify.sh`)
+
+;; Performance
+(defpoll perf_cpu        :interval "2s"   `~/.config/eww/scripts/performance.sh cpu`)
+(defpoll perf_mem        :interval "5s"   `~/.config/eww/scripts/performance.sh mem`)
+(defpoll perf_disk       :interval "30s"  `~/.config/eww/scripts/performance.sh disk`)
+(defpoll perf_net_up     :interval "2s"   `~/.config/eww/scripts/performance.sh net_up`)
+(defpoll perf_net_down   :interval "2s"   `~/.config/eww/scripts/performance.sh net_down`)
+(defpoll perf_temp       :interval "5s"   `~/.config/eww/scripts/performance.sh temp`)
+(defpoll perf_gpu        :interval "5s"   `~/.config/eww/scripts/performance.sh gpu`)
+(defpoll cpu_history     :interval "2s"   `~/.config/eww/scripts/performance.sh cpu_history`)
+(defpoll mem_history     :interval "5s"   `~/.config/eww/scripts/performance.sh mem_history`)
+
+;; Status
+(defpoll status_operclaw    :interval "10s" `~/.config/eww/scripts/status.sh operclaw`)
+(defpoll status_thunderbird :interval "10s" `~/.config/eww/scripts/status.sh thunderbird`)
+(defpoll status_podman      :interval "10s" `~/.config/eww/scripts/status.sh podman`)
+
+;; Tracker
+(defpoll tracker_day     :interval "60s"  `~/.config/eww/scripts/tracker.sh day`)
+(defpoll tracker_week    :interval "60s"  `~/.config/eww/scripts/tracker.sh week`)
+(defpoll tracker_month   :interval "60s"  `~/.config/eww/scripts/tracker.sh month`)
+(defpoll tracker_year    :interval "60s"  `~/.config/eww/scripts/tracker.sh year`)
+
+;; Workspace
+(defpoll workspaces_json :interval "0.5s" `~/.config/eww/scripts/workspaces.sh`)
+(defpoll active_workspace :interval "0.5s" `~/.config/eww/scripts/workspaces.sh active`)
+
+;; Notifications
+(defpoll notif_json      :interval "2s"   `~/.config/eww/scripts/notifications.sh list`)
+(defpoll notif_count     :interval "2s"   `~/.config/eww/scripts/notifications.sh count`)
+
+;; Note
+(defpoll sticky_note     :interval "10s"  `cat ~/.config/eww/data/note.txt 2>/dev/null || echo ''`)
+
+;; Listener variables
+(deflisten workspace_listen `~/.config/eww/scripts/workspaces.sh listen`)
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  TOP BAR                                                      │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget topbar []
+  (centerbox :orientation "h"
+             :class "topbar"
+    ;; Left: Time & Date info
+    (box :class "topbar-left" :halign "start" :space-evenly false :spacing 16
+      (box :class "topbar-segment" :space-evenly false :spacing 8
+        (label :class "topbar-time" :text "${time_short}")
+        (label :class "topbar-sep" :text "·")
+        (label :class "topbar-date" :text "${date_full}")
+        (label :class "topbar-sep" :text "·")
+        (label :class "topbar-detail" :text "${day_name}")
+        (label :class "topbar-sep" :text "·")
+        (label :class "topbar-detail" :text "Day ${day_of_year}")
+        (label :class "topbar-sep" :text "·")
+        (label :class "topbar-detail" :text "W${week_of_year}")))
+    ;; Center: empty
+    (box)
+    ;; Right: Connectivity
+    (box :class "topbar-right" :halign "end" :space-evenly false :spacing 12
+      (box :class "topbar-connectivity" :space-evenly false :spacing 8
+        (label :class "topbar-notif-badge"
+               :text "${notif_count}"
+               :visible {notif_count != "0"})
+        (label :class "topbar-icon ${bluetooth_status == 'on' ? 'active' : 'inactive'}"
+               :text "󰂯"
+               :tooltip "${bt_device}"
+               :visible {bluetooth_status == "on"})
+        (label :class "topbar-icon ${wifi_status == 'on' ? 'active' : 'inactive'}"
+               :text {wifi_status == "on" ? "󰤨" : "󰤭"}
+               :tooltip "${wifi_ssid}")))))
+
+(defwindow topbar
+  :monitor 0
+  :geometry (geometry :x "0%" :y "6px" :width "99%" :height "36px" :anchor "top center")
+  :stacking "fg"
+  :exclusive true
+  :namespace "eww-topbar"
+  (topbar))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  TIME WIDGET                                                  │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget time_widget []
+  (box :class "glass-card time-card" :orientation "v" :space-evenly false :spacing 4
+    (label :class "time-greeting" :halign "start" :text "${greeting}, ${username}")
+    (label :class "time-clock" :halign "start" :text "${time_24h}")
+    (label :class "time-day" :halign "start" :text "${day_name}, ${date_full}")))
+
+(defwindow time_widget
+  :monitor 0
+  :geometry (geometry :x "12px" :y "52px" :width "380px" :height "160px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (time_widget))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  WEATHER                                                      │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget weather []
+  (box :class "glass-card weather-card" :orientation "v" :space-evenly false :spacing 8
+    ;; Current conditions
+    (box :class "weather-current" :space-evenly false :spacing 16
+      (box :orientation "v" :space-evenly false :spacing 2 :hexpand true
+        (label :class "weather-temp" :halign "start"
+               :text {weather_json != "" ? "${jq(weather_json, '.temp')}°" : "--°"})
+        (label :class "weather-desc" :halign "start"
+               :text {weather_json != "" ? jq(weather_json, '.description') : "Loading..."})
+        (label :class "weather-feels" :halign "start"
+               :text {weather_json != "" ? "Feels like ${jq(weather_json, '.feels_like')}°" : ""}))
+      (label :class "weather-icon"
+             :text {weather_json != "" ? jq(weather_json, '.icon') : "󰖐"}))
+    ;; Detail grid
+    (box :class "weather-details" :space-evenly true
+      (box :class "weather-detail-item" :orientation "v" :space-evenly false
+        (label :class "weather-detail-icon" :text "󰖝")
+        (label :class "weather-detail-val"
+               :text {weather_json != "" ? "${jq(weather_json, '.wind')} km/h" : "--"})
+        (label :class "weather-detail-label" :text "Wind"))
+      (box :class "weather-detail-item" :orientation "v" :space-evenly false
+        (label :class "weather-detail-icon" :text "󰖎")
+        (label :class "weather-detail-val"
+               :text {weather_json != "" ? "${jq(weather_json, '.humidity')}%" : "--"})
+        (label :class "weather-detail-label" :text "Humidity"))
+      (box :class "weather-detail-item" :orientation "v" :space-evenly false
+        (label :class "weather-detail-icon" :text "󰖗")
+        (label :class "weather-detail-val"
+               :text {weather_json != "" ? "${jq(weather_json, '.rainfall')} mm" : "--"})
+        (label :class "weather-detail-label" :text "Rain"))
+      (box :class "weather-detail-item" :orientation "v" :space-evenly false
+        (label :class "weather-detail-icon" :text "󰼐")
+        (label :class "weather-detail-val"
+               :text {weather_json != "" ? "${jq(weather_json, '.pressure')} hPa" : "--"})
+        (label :class "weather-detail-label" :text "Pressure")))
+    ;; Hourly forecast
+    (box :class "weather-hourly" :space-evenly true
+      (for hour in {weather_json != "" ? jq(weather_json, '.hourly') : "[]"}
+        (box :class "weather-hour-item" :orientation "v" :space-evenly false :spacing 2
+          (label :class "weather-hour-time" :text {hour.time})
+          (label :class "weather-hour-icon" :text {hour.icon})
+          (label :class "weather-hour-temp" :text "${hour.temp}°"))))))
+
+(defwindow weather
+  :monitor 0
+  :geometry (geometry :x "12px" :y "222px" :width "380px" :height "320px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (weather))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  CALENDAR                                                     │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget calendar_widget []
+  (box :class "glass-card calendar-card" :orientation "v" :space-evenly false :spacing 8
+    ;; Month header
+    (box :class "calendar-header" :space-evenly false :spacing 8
+      (button :class "calendar-nav" :onclick "~/.config/eww/scripts/calendar.sh prev" "󰅁")
+      (label :class "calendar-month" :hexpand true
+             :text {cal_json != "" ? jq(cal_json, '.month_year') : ""})
+      (button :class "calendar-nav" :onclick "~/.config/eww/scripts/calendar.sh next" "󰅂"))
+    ;; Day headers
+    (box :class "calendar-days-header" :space-evenly true
+      (label :class "cal-day-header" :text "Mo")
+      (label :class "cal-day-header" :text "Tu")
+      (label :class "cal-day-header" :text "We")
+      (label :class "cal-day-header" :text "Th")
+      (label :class "cal-day-header" :text "Fr")
+      (label :class "cal-day-header sat" :text "Sa")
+      (label :class "cal-day-header sun" :text "Su"))
+    ;; Grid
+    (box :class "calendar-grid" :orientation "v" :space-evenly true
+      (for week in {cal_json != "" ? jq(cal_json, '.weeks') : "[]"}
+        (box :class "calendar-week" :space-evenly true
+          (for day in {week}
+            (button :class "cal-day ${day.today ? 'today' : ''} ${day.other_month ? 'other-month' : ''} ${day.has_event ? 'has-event' : ''}"
+                    :onclick "~/.config/eww/scripts/calendar.sh select ${day.date}"
+                    "${day.num}")))))
+    ;; Events for today
+    (box :class "calendar-events" :orientation "v" :space-evenly false :spacing 4
+      (label :class "calendar-events-title" :halign "start" :text "Today's Events")
+      (scroll :class "calendar-events-scroll" :vscroll true :height 80
+        (box :orientation "v" :space-evenly false :spacing 2
+          (for event in {cal_events != "" ? cal_events : "[]"}
+            (box :class "calendar-event-item" :space-evenly false :spacing 8
+              (label :class "event-time" :text {event.time})
+              (label :class "event-title" :text {event.title}))))))))
+
+(defwindow calendar
+  :monitor 0
+  :geometry (geometry :x "12px" :y "552px" :width "380px" :height "360px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (calendar_widget))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  WORLD CLOCK                                                  │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget worldclock []
+  (box :class "glass-card worldclock-card" :orientation "v" :space-evenly false :spacing 4
+    (label :class "section-title" :halign "start" :text "World Clock")
+    (scroll :class "worldclock-scroll" :vscroll true :height 340
+      (box :orientation "v" :space-evenly false :spacing 2
+        (for city in {worldclock_json != "" ? worldclock_json : "[]"}
+          (box :class "worldclock-row ${city.primary ? 'primary' : ''}"
+               :space-evenly false :spacing 8
+            (box :orientation "v" :space-evenly false :hexpand true
+              (label :class "wc-city" :halign "start" :text {city.name})
+              (label :class "wc-offset" :halign "start" :text {city.offset}))
+            (box :orientation "v" :space-evenly false
+              (label :class "wc-time" :halign "end" :text {city.time})
+              (label :class "wc-date" :halign "end" :text {city.date}))))))))
+
+(defwindow worldclock
+  :monitor 0
+  :geometry (geometry :x "402px" :y "52px" :width "340px" :height "400px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (worldclock))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  SPOTIFY                                                      │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget spotify []
+  (box :class "glass-card spotify-card"
+       :style "background-image: url('${spotify_json != '' ? jq(spotify_json, '.art') : ''}'); background-size: cover; background-position: center;"
+       :orientation "v" :space-evenly false :spacing 8
+    (box :class "spotify-overlay" :orientation "v" :space-evenly false :spacing 8 :vexpand true
+      (box :vexpand true)
+      ;; Track info
+      (box :orientation "v" :space-evenly false :spacing 2
+        (label :class "spotify-title" :halign "start" :limit-width 35
+               :text {spotify_json != "" ? jq(spotify_json, '.title') : "Not Playing"})
+        (label :class "spotify-artist" :halign "start" :limit-width 45
+               :text {spotify_json != "" ? jq(spotify_json, '.artist') : ""}))
+      ;; Progress bar
+      (scale :class "spotify-progress"
+             :min 0 :max 100
+             :value {spotify_json != "" ? jq(spotify_json, '.progress') : 0}
+             :onchange "playerctl position $(echo '{} * $(playerctl metadata mpris:length | awk \"{print \\$1/1000000}\") / 100' | bc -l)")
+      ;; Controls
+      (box :class "spotify-controls" :halign "center" :space-evenly false :spacing 24
+        (button :class "spotify-btn" :onclick "playerctl previous" "󰒮")
+        (button :class "spotify-btn play-btn"
+                :onclick "playerctl play-pause"
+                {spotify_json != "" && jq(spotify_json, '.status') == "Playing" ? "󰏤" : "󰐊"})
+        (button :class "spotify-btn" :onclick "playerctl next" "󰒭")))))
+
+(defwindow spotify
+  :monitor 0
+  :geometry (geometry :x "402px" :y "462px" :width "340px" :height "260px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (spotify))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  PERFORMANCE                                                  │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget performance []
+  (box :class "glass-card performance-card" :orientation "v" :space-evenly false :spacing 8
+    (label :class "section-title" :halign "start" :text "Performance")
+    ;; CPU & Memory graphs (using custom graph widget via overlay)
+    (box :class "perf-graphs" :space-evenly true :spacing 8
+      (box :class "perf-graph-container" :orientation "v" :space-evenly false
+        (box :class "perf-graph-header" :space-evenly false
+          (label :class "perf-graph-label" :hexpand true :halign "start" :text "CPU")
+          (label :class "perf-graph-value" :text "${perf_cpu}%"))
+        (graph :class "perf-graph cpu-graph"
+               :thickness 2 :time-range "60s"
+               :min 0 :max 100
+               :value perf_cpu
+               :line-style "round"))
+      (box :class "perf-graph-container" :orientation "v" :space-evenly false
+        (box :class "perf-graph-header" :space-evenly false
+          (label :class "perf-graph-label" :hexpand true :halign "start" :text "MEM")
+          (label :class "perf-graph-value" :text "${perf_mem}%"))
+        (graph :class "perf-graph mem-graph"
+               :thickness 2 :time-range "60s"
+               :min 0 :max 100
+               :value perf_mem
+               :line-style "round")))
+    ;; Stats row
+    (box :class "perf-stats" :space-evenly true
+      (box :class "perf-stat" :orientation "v" :space-evenly false
+        (label :class "perf-stat-icon" :text "󰋊")
+        (label :class "perf-stat-val" :text "${perf_disk}%")
+        (label :class "perf-stat-label" :text "Disk"))
+      (box :class "perf-stat" :orientation "v" :space-evenly false
+        (label :class "perf-stat-icon" :text "󰌘")
+        (label :class "perf-stat-val" :text "${perf_net_up}")
+        (label :class "perf-stat-label" :text "Up"))
+      (box :class "perf-stat" :orientation "v" :space-evenly false
+        (label :class "perf-stat-icon" :text "󰌗")
+        (label :class "perf-stat-val" :text "${perf_net_down}")
+        (label :class "perf-stat-label" :text "Down"))
+      (box :class "perf-stat" :orientation "v" :space-evenly false
+        (label :class "perf-stat-icon" :text "󰔏")
+        (label :class "perf-stat-val" :text "${perf_temp}°C")
+        (label :class "perf-stat-label" :text "Temp"))
+      (box :class "perf-stat" :orientation "v" :space-evenly false
+        (label :class "perf-stat-icon" :text "󰢮")
+        (label :class "perf-stat-val" :text "${perf_gpu}%")
+        (label :class "perf-stat-label" :text "GPU")))))
+
+(defwindow performance
+  :monitor 0
+  :geometry (geometry :x "752px" :y "52px" :width "380px" :height "300px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (performance))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  STATUS                                                       │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget status []
+  (box :class "glass-card status-card" :orientation "v" :space-evenly false :spacing 8
+    (label :class "section-title" :halign "start" :text "Services")
+    (box :class "status-list" :orientation "v" :space-evenly false :spacing 6
+      ;; Operclaw
+      (box :class "status-row" :space-evenly false :spacing 12
+        (label :class "status-indicator ${status_operclaw == 'running' ? 'running' : 'stopped'}" :text "")
+        (label :class "status-name" :hexpand true :halign "start" :text "Operclaw")
+        (label :class "status-state" :text "${status_operclaw}"))
+      ;; Thunderbird
+      (box :class "status-row" :space-evenly false :spacing 12
+        (label :class "status-indicator ${status_thunderbird == 'running' ? 'running' : 'stopped'}" :text "")
+        (label :class "status-name" :hexpand true :halign "start" :text "Thunderbird")
+        (label :class "status-state" :text "${status_thunderbird}"))
+      ;; Podman
+      (box :class "status-row" :space-evenly false :spacing 12
+        (label :class "status-indicator ${status_podman == 'running' ? 'running' : 'stopped'}" :text "")
+        (label :class "status-name" :hexpand true :halign "start" :text "Podman")
+        (label :class "status-state" :text "${status_podman}")))))
+
+(defwindow status
+  :monitor 0
+  :geometry (geometry :x "752px" :y "362px" :width "380px" :height "160px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (status))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  NOTES (Sticky)                                               │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget notes []
+  (box :class "glass-card notes-card" :orientation "v" :space-evenly false :spacing 8
+    (box :class "notes-header" :space-evenly false
+      (label :class "section-title" :hexpand true :halign "start" :text "󰎚 Quick Note")
+      (button :class "notes-save-btn" :onclick "~/.config/eww/scripts/notes.sh save" "󰆓"))
+    (box :class "notes-body" :vexpand true
+      (input :class "notes-input"
+             :value sticky_note
+             :onchange "~/.config/eww/scripts/notes.sh write '{}'"))))
+
+(defwindow notes
+  :monitor 0
+  :geometry (geometry :x "752px" :y "532px" :width "380px" :height "180px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (notes))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  CONTROLLERS                                                  │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget controllers []
+  (box :class "glass-card controllers-card" :orientation "v" :space-evenly false :spacing 10
+    (label :class "section-title" :halign "start" :text "Controls")
+    ;; Volume
+    (box :class "control-row" :space-evenly false :spacing 10
+      (label :class "control-icon" :text "${volume_icon}")
+      (scale :class "control-slider volume-slider"
+             :min 0 :max 100
+             :value volume_value
+             :onchange "~/.config/eww/scripts/volume.sh set {}")
+      (label :class "control-value" :text "${volume_value}%"))
+    ;; Brightness
+    (box :class "control-row" :space-evenly false :spacing 10
+      (label :class "control-icon" :text "󰃞")
+      (scale :class "control-slider brightness-slider"
+             :min 1 :max 100
+             :value brightness_value
+             :onchange "~/.config/eww/scripts/brightness.sh set {}")
+      (label :class "control-value" :text "${brightness_value}%"))
+    ;; Toggles
+    (box :class "control-toggles" :space-evenly true :spacing 8
+      (button :class "control-toggle ${wifi_toggle == 'on' ? 'active' : ''}"
+              :onclick "~/.config/eww/scripts/wifi.sh toggle"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "toggle-icon" :text "󰤨")
+          (label :class "toggle-label" :text "Wi-Fi")))
+      (button :class "control-toggle ${bt_toggle == 'on' ? 'active' : ''}"
+              :onclick "~/.config/eww/scripts/bluetooth.sh toggle"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "toggle-icon" :text "󰂯")
+          (label :class "toggle-label" :text "Bluetooth"))))))
+
+(defwindow controllers
+  :monitor 0
+  :geometry (geometry :x "1142px" :y "52px" :width "320px" :height "220px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (controllers))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  NOTIFICATIONS                                                │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget notifications []
+  (box :class "glass-card notif-card" :orientation "v" :space-evenly false :spacing 8
+    (box :class "notif-header" :space-evenly false
+      (label :class "section-title" :hexpand true :halign "start" :text "Notifications")
+      (label :class "notif-count" :text "${notif_count}")
+      (button :class "notif-clear-btn" :onclick "~/.config/eww/scripts/notifications.sh clear" "󰎟"))
+    (scroll :class "notif-scroll" :vscroll true :vexpand true
+      (box :orientation "v" :space-evenly false :spacing 4
+        (for notif in {notif_json != "" ? notif_json : "[]"}
+          (box :class "notif-item" :space-evenly false :spacing 8
+            (box :orientation "v" :space-evenly false :hexpand true
+              (label :class "notif-app" :halign "start" :text {notif.app})
+              (label :class "notif-summary" :halign "start" :limit-width 40 :text {notif.summary})
+              (label :class "notif-body" :halign "start" :limit-width 50 :wrap true :text {notif.body})
+              (label :class "notif-time" :halign "start" :text {notif.time}))
+            (button :class "notif-dismiss"
+                    :onclick "~/.config/eww/scripts/notifications.sh dismiss ${notif.id}" "󰅖")))))))
+
+(defwindow notifications
+  :monitor 0
+  :geometry (geometry :x "1142px" :y "282px" :width "320px" :height "340px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (notifications))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  WORKSPACE                                                    │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget workspaces []
+  (box :class "glass-card workspace-card" :orientation "v" :space-evenly false :spacing 8
+    (label :class "section-title" :halign "start" :text "Workspaces")
+    (box :class "workspace-grid" :space-evenly true :spacing 6
+      (for ws in {workspaces_json != "" ? workspaces_json : "[1,2,3,4,5,6,7,8,9]"}
+        (button :class "ws-btn ${ws.active ? 'active' : ''} ${ws.occupied ? 'occupied' : ''}"
+                :onclick "hyprctl dispatch workspace ${ws.id}"
+          "${ws.id}")))))
+
+(defwindow workspaces
+  :monitor 0
+  :geometry (geometry :x "1142px" :y "632px" :width "320px" :height "80px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (workspaces))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  TRACKER                                                      │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget tracker []
+  (box :class "glass-card tracker-card" :orientation "v" :space-evenly false :spacing 10
+    (label :class "section-title" :halign "start" :text "Time Tracker")
+    ;; Day
+    (box :class "tracker-row" :space-evenly false :spacing 8
+      (label :class "tracker-label" :width 60 :text "Day")
+      (progress :class "tracker-bar day-bar" :value tracker_day)
+      (label :class "tracker-pct" :text "${tracker_day}%"))
+    ;; Week
+    (box :class "tracker-row" :space-evenly false :spacing 8
+      (label :class "tracker-label" :width 60 :text "Week")
+      (progress :class "tracker-bar week-bar" :value tracker_week)
+      (label :class "tracker-pct" :text "${tracker_week}%"))
+    ;; Month
+    (box :class "tracker-row" :space-evenly false :spacing 8
+      (label :class "tracker-label" :width 60 :text "Month")
+      (progress :class "tracker-bar month-bar" :value tracker_month)
+      (label :class "tracker-pct" :text "${tracker_month}%"))
+    ;; Year
+    (box :class "tracker-row" :space-evenly false :spacing 8
+      (label :class "tracker-label" :width 60 :text "Year")
+      (progress :class "tracker-bar year-bar" :value tracker_year)
+      (label :class "tracker-pct" :text "${tracker_year}%"))))
+
+(defwindow tracker
+  :monitor 0
+  :geometry (geometry :x "402px" :y "732px" :width "340px" :height "200px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (tracker))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  POWER MENU                                                   │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget powermenu []
+  (box :class "glass-card powermenu-card" :orientation "v" :space-evenly false :spacing 12
+    (label :class "section-title" :halign "center" :text "Power")
+    (box :class "power-grid" :halign "center" :space-evenly false :spacing 16
+      (button :class "power-btn lock" :onclick "hyprlock" :tooltip "Lock"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "power-icon" :text "󰌾")
+          (label :class "power-label" :text "Lock")))
+      (button :class "power-btn logout" :onclick "hyprctl dispatch exit" :tooltip "Logout"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "power-icon" :text "󰍃")
+          (label :class "power-label" :text "Logout")))
+      (button :class "power-btn suspend" :onclick "systemctl suspend" :tooltip "Sleep"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "power-icon" :text "󰒲")
+          (label :class "power-label" :text "Sleep")))
+      (button :class "power-btn reboot" :onclick "systemctl reboot" :tooltip "Reboot"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "power-icon" :text "󰜉")
+          (label :class "power-label" :text "Reboot")))
+      (button :class "power-btn shutdown" :onclick "systemctl poweroff" :tooltip "Shutdown"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "power-icon" :text "󰐥")
+          (label :class "power-label" :text "Off"))))))
+
+(defwindow powermenu
+  :monitor 0
+  :geometry (geometry :x "0%" :y "0%" :width "480px" :height "140px" :anchor "center")
+  :stacking "overlay"
+  :focusable true
+  :namespace "eww-powermenu"
+  (powermenu))
+
+
+;; ┌──────────────────────────────────────────────────────────────┐
+;; │  VISUALIZER (Voxel Shape)                                     │
+;; └──────────────────────────────────────────────────────────────┘
+
+(defwidget visualizer []
+  (box :class "glass-card visualizer-card" :orientation "v" :space-evenly false
+    (label :class "section-title" :halign "start" :text "Visualizer")
+    (box :class "visualizer-canvas" :vexpand true
+      ;; Uses cava output piped into bars
+      (literal :content {
+        "(box :class 'viz-bars' :valign 'end' :space-evenly true :spacing 2 " +
+        "(for bar in {cava_output != '' ? cava_output : '[10,20,30,40,50,40,30,20,10,15,25,35,45,55,45,35,25,15,10,20]'} " +
+        "(box :class 'viz-bar' :valign 'end' :width 8 :height {bar * 2} :style 'min-height: ${bar * 2}px;'))"
+      }))))
+
+;; Cava listener for visualizer
+(deflisten cava_output `~/.config/eww/scripts/visualizer.sh`)
+
+(defwindow visualizer
+  :monitor 0
+  :geometry (geometry :x "12px" :y "722px" :width "380px" :height "200px" :anchor "top left")
+  :stacking "fg"
+  :namespace "eww-widget"
+  (visualizer))
